@@ -1,4 +1,3 @@
-```markdown
 # Histogram (A–K) Frequency Visualizer
 
 A small CLI that reads a text file, counts occurrences of the uppercase letters **A** through **K**, sorts the results by frequency (ascending), and prints a clean vertical histogram plus a compact “Char Occurrences” summary.
@@ -20,8 +19,7 @@ A small CLI that reads a text file, counts occurrences of the uppercase letters 
 
 ## Project Structure
 
-```
-
+```text
 Histogram/
 ├─ app/
 │  ├─ src/
@@ -38,10 +36,9 @@ Histogram/
 │  └─ tq6.txt
 ├─ settings.gradle
 ├─ app/build.gradle
-├─ gradlew / gradlew\.bat
+├─ gradlew / gradlew.bat
 └─ gradle/wrapper/...
-
-````
+```
 
 ---
 
@@ -77,11 +74,11 @@ cd out
 java Driver
 # When prompted, enter a path to a file, e.g.:
 # ../app/tq3.txt
-````
+```
 
 ### Option B: Gradle
 
-The generated Gradle template points to a different main class. Update `app/build.gradle` to:
+Update `app/build.gradle` to point to the correct main class:
 
 ```gradle
 application {
@@ -89,7 +86,7 @@ application {
 }
 ```
 
-Then:
+Then run:
 
 ```bash
 # From the Histogram/ directory:
@@ -108,16 +105,16 @@ Run tests (JUnit 5):
 
 ## Input Expectations
 
-* The program counts only `A` through `K` (uppercase).
-* Lowercase letters, digits, punctuation, spaces, and any letters outside `A`…`K` are ignored.
-* Empty lines are safely skipped.
+- The program counts only `A` through `K` (uppercase).  
+- Lowercase letters, digits, punctuation, spaces, and any letters outside `A`…`K` are ignored.  
+- Empty lines are safely skipped.  
 
 ---
 
 ## Example
 
-* **Char Occurrences:** lists only the letters that appeared, sorted from least frequent to most frequent.
-* **Histogram:** printed top-down; a level number at left, with letters aligned in columns where their counts reach that level.
+- **Char Occurrences:** lists only the letters that appeared, sorted from least frequent to most frequent.  
+- **Histogram:** printed top-down; a level number at left, with letters aligned in columns where their counts reach that level.  
 
 If you’d like to preview the look and feel of the output before running locally, **sample I/O is posted on my site:** [rsiddiq.com/software-design](https://www.rsiddiq.com/software-design.html).
 
@@ -125,9 +122,9 @@ If you’d like to preview the look and feel of the output before running locall
 
 ## Design Notes
 
-* Separation of concerns: user input (`readFileName`), parsing (`read`), ordering (`sort`), and presentation (`display`) are distinct, which keeps the code easy to test and modify.
-* Sorting keeps two parallel arrays in sync (counts and letters) for a straightforward, allocation-light approach.
-* Output formatting uses `StringBuilder` and `printf` for tidy alignment.
+- Separation of concerns: user input (`readFileName`), parsing (`read`), ordering (`sort`), and presentation (`display`) are distinct, which keeps the code easy to test and modify.  
+- Sorting keeps two parallel arrays in sync (counts and letters) for a straightforward, allocation-light approach.  
+- Output formatting uses `StringBuilder` and `printf` for tidy alignment.  
 
 ---
 
